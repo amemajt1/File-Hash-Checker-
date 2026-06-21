@@ -12,7 +12,6 @@ import hashlib
 from tkinter import * 
 from tkinter import filedialog
 
-
 def main():
 
     #window to present the hash file checker 
@@ -20,6 +19,8 @@ def main():
     window = Tk()
     window.title("File Hash Tool")
     window.geometry("1000x500")
+    icon = PhotoImage(file = "file_icon.png")
+    window.iconphoto(True, icon)
 
 
     #Variable so the both function can access the file
@@ -56,32 +57,39 @@ def main():
 
     #Label Title 
     label_title = Label(window, text = "File Hash Tool", font=("Arial", 24))
-    label_title.pack()
+    label_title.place(x = 500, y=140, anchor = "center")
+    
+    #Making an icon smaller
+    icon = icon.subsample(10,10)
+    #Icon Label
+    icon_label = Label(window, image = icon)
+    icon_label.place(x = 650, y=140, anchor = "center" )
 
     #Label instructions 
     label_instructions = Label(window, text = "Select the file you want to hash:" , font=("Arial", 16))
-    label_instructions.pack()
+    label_instructions.place(x = 500, y=200, anchor = "center")
+    
 
     #button to select file using file dialog 
     button_select = Button(window, text = "Select File", command = lambda : open_file())
-    button_select.pack()
+    button_select.place(x = 500, y=250, anchor = "center")
 
     #Label to display selected file 
     label_selected_file = Label(window, text="", font=("Arial", 12))
-    label_selected_file.pack()
+    label_selected_file.place(x = 500, y=280, anchor = "center")
 
     #button to trigger the hash calculation
     button_hash = Button(window, text = "hash file", command = lambda: hash_file())
-    button_hash.pack()
+    button_hash.place(x = 500, y=320, anchor = "center")
 
     #5 - display results through Tkinter GUI 
     #Label to display the results 
 
     label_result_md5 = Label(window, text = "", font =("Arial", 12))
-    label_result_md5.pack()
+    label_result_md5.place(x = 500, y=350, anchor = "center")
 
     label_result_sha256 = Label(window, text = "", font = ("Arial",12))
-    label_result_sha256.pack()
+    label_result_sha256.place(x = 500, y=380, anchor = "center")
 
     window.mainloop()
 
