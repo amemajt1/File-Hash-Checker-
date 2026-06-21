@@ -9,9 +9,8 @@
 #Hashlib library - used to create hashes of data. 
 import hashlib 
 
-from os import name
 from tkinter import * 
-
+from tkinter import filedialog
 
 
 def main():
@@ -22,14 +21,26 @@ def main():
     window.title("File Hash Tool")
     window.geometry("1000x500")
 
+
+    #Variable so the both function can access the file
+    selected_file = ""
+
+    #Open file function - nonlocal lets a function modify a variable that belongs to an outer function 
+    def open_file():
+        nonlocal selected_file
+        selected_file = filedialog.askopenfilename()
+        
+        label_selected_file.config(text = "Selected file: " + selected_file)
+
+
     #Hash file function 
-    def hash_file(file_name):
+    def hash_file():
 
         #3 - read file in binary mode 
         #Hash functions operate on bytes - I opened the file in binary mode to ensure I was hashing the exact contents of the file 
         #without any text encoding or line-ending conversions.
 
-        name = file_name.get()
+        name = selected_file
 
         with open(name, "rb") as file:
             data = file.read()
@@ -39,8 +50,8 @@ def main():
         md5_hash = hashlib.md5(data).hexdigest()
         sha256_hash = hashlib.sha256(data).hexdigest()
 
-        label_result_md5.config(text = md5_hash)
-        label_result_sha256.config(text = sha256_hash)
+        label_result_md5.config(text ="MD5: " + md5_hash)
+        label_result_sha256.config(text = "SHA256: " + sha256_hash)
 
 
     #Label Title 
@@ -48,20 +59,23 @@ def main():
     label_title.pack()
 
     #Label instructions 
-    label_instructions = Label(window, text = "Enter the name of the file you want to hash:" , font=("Arial", 16))
+    label_instructions = Label(window, text = "Select the file you want to hash:" , font=("Arial", 16))
     label_instructions.pack()
 
-    #Entry window to enter the name of the file 
-    #2 - ask user for the file
+    #button to select file using file dialog 
+    button_select = Button(window, text = "Select File", command = lambda : open_file())
+    button_select.pack()
 
-    file_name = Entry(window, font = ("Arial", 16))
-    file_name.pack()
+    #Label to display selected file 
+    label_selected_file = Label(window, text="", font=("Arial", 12))
+    label_selected_file.pack()
 
     #button to trigger the hash calculation
-    button = Button(window, text = "hash file", command = lambda: hash_file(file_name))
-    button.pack()
-    
-    #Label to displa the results 
+    button_hash = Button(window, text = "hash file", command = lambda: hash_file())
+    button_hash.pack()
+
+    #5 - display results through Tkinter GUI 
+    #Label to display the results 
 
     label_result_md5 = Label(window, text = "", font =("Arial", 12))
     label_result_md5.pack()
@@ -72,6 +86,6 @@ def main():
     window.mainloop()
 
 
-#5 - display results through Tkinter GUI 
+
 
 main()
